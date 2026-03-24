@@ -1,6 +1,7 @@
 package com.diskree.multilineactionbar.mixin;
 
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.font.Alignment;
 import net.minecraft.client.font.MultilineText;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
@@ -60,6 +61,6 @@ public abstract class InGameHudMixin {
             }
             y -= (linesCount * textRenderer.fontHeight) / 2;
         }
-        overlayMessageText.draw(context, MultilineText.Alignment.CENTER, 0, y, textRenderer.fontHeight, true, color);
+        overlayMessageText.draw(Alignment.CENTER, 0, y, textRenderer.fontHeight, context.getTextConsumer());
     }
 }
