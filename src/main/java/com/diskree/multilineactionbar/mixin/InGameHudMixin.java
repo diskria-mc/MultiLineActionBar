@@ -40,11 +40,11 @@ public abstract class InGameHudMixin {
         method = "renderOverlayMessage",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/DrawContext;drawTextWithBackground(Lnet/minecraft/client/font/TextRenderer;Lnet/minecraft/text/Text;IIII)I",
+            target = "Lnet/minecraft/client/gui/DrawContext;drawTextWithBackground(Lnet/minecraft/client/font/TextRenderer;Lnet/minecraft/text/Text;IIII)V",
             ordinal = 0
         )
     )
-    private int renderRedirect(
+    private void renderRedirect(
         DrawContext context,
         TextRenderer textRenderer,
         Text text,
@@ -53,14 +53,13 @@ public abstract class InGameHudMixin {
         int width,
         int color
     ) {
-        int linesCount = overlayMessageText.count();
+        int linesCount = overlayMessageText.getLineCount();
         if (linesCount > 1) {
             if (linesCount % 2 == 1) {
                 linesCount--;
             }
             y -= (linesCount * textRenderer.fontHeight) / 2;
         }
-        overlayMessageText.drawCenterWithShadow(context, 0, y, textRenderer.fontHeight, color);
-        return 0;
+        overlayMessageText.draw(context, MultilineText.Alignment.CENTER, 0, y, textRenderer.fontHeight, true, color);
     }
 }
