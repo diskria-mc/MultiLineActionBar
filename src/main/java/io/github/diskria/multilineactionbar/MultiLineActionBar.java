@@ -1,4 +1,4 @@
-package com.diskree.multilineactionbar;
+package io.github.diskria.multilineactionbar;
 
 import net.fabricmc.api.ClientModInitializer;
 

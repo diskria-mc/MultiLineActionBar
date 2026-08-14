@@ -1,14 +1,12 @@
-package com.diskree.multilineactionbar.mixin;
+package io.github.diskria.multilineactionbar.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.TextAlignment;
+import net.minecraft.client.gui.*;
 import net.minecraft.client.gui.components.MultiLineLabel;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.ARGB;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -17,8 +15,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(Gui.class)
-public abstract class GuiMixin {
+@Mixin(Hud.class)
+public abstract class HudMixin {
 
     @Unique
     private MultiLineLabel overlayMessageText;
@@ -55,7 +53,12 @@ public abstract class GuiMixin {
                 linesCount--;
             }
             textY -= (linesCount * font.lineHeight) / 2;
-            overlayMessageText.visitLines(TextAlignment.CENTER, 0, textY, font.lineHeight, extractor.textRenderer());
+            float opacity = ARGB.alpha(textColor) / 255.0F;
+            ActiveTextCollector collector = extractor.textRenderer();
+            ActiveTextCollector.Parameters oldParams = collector.defaultParameters();
+            collector.defaultParameters(oldParams.withOpacity(opacity));
+            overlayMessageText.visitLines(TextAlignment.CENTER, 0, textY, font.lineHeight, collector);
+            collector.defaultParameters(oldParams);
         } else {
             original.call(extractor, font, str, textX, textY, textWidth, textColor);
         }
